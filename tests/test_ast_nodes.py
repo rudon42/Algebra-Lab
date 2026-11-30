@@ -1,15 +1,5 @@
 from ast_nodes import *
-
-def check(actual, expected, label):
-    assert actual == expected, f"{label}: expected {expected!r}, got {actual!r}"
-
-def check_for_failure(actual, label):
-    raised = False
-    try: 
-        actual()
-    except KeyError: 
-        raised = True
-    check(raised, True, label)
+from framework import *
 
 check(Num(4).evaluate({}), 4, "Num Evaluate")
 check(Var("x").evaluate({"x": 4}), 4, "Var Evaluate")
