@@ -114,6 +114,54 @@ class Tan(UnaryOp):
         if isinstance(new_child, Num):
             return Num(math.tan(new_child.value))
         return Tan(new_child)
+    
+class Arcsin(UnaryOp):
+    def __init__(self, child):
+        super().__init__(child)
+
+    def evaluate(self, env):
+        return math.asin(self.child.evaluate(env))
+
+    def to_string(self):
+        return "arcsin(" + self.child.to_string() + ")"
+
+    def simplify(self, env):
+        new_child = self.child.simplify()
+        if isinstance(new_child, Num):
+            return Num(math.asin(new_child.value))
+        return Arcsin(new_child)
+    
+class Arccos(UnaryOp):
+    def __init__(self, child):
+        super().__init__(child)
+
+    def evaluate(self, env):
+        return math.acos(self.child.evaluate(env))
+
+    def to_string(self):
+        return "arccos(" + self.child.to_string() + ")"
+
+    def simplify(self, env):
+        new_child = self.child.simplify()
+        if isinstance(new_child, Num):
+            return Num(math.acos(new_child.value))
+        return Arccos(new_child)
+
+class Arctan(UnaryOp):
+    def __init__(self, child):
+        super().__init__(child)
+
+    def evaluate(self, env):
+        return math.atan(self.child.evaluate(env))
+
+    def to_string(self):
+        return "arctan(" + self.child.to_string() + ")"
+
+    def simplify(self, env):
+        new_child = self.child.simplify()
+        if isinstance(new_child, Num):
+            return Num(math.atan(new_child.value))
+        return Arctan(new_child)
 
 # Operations that need 2 inputs
 
