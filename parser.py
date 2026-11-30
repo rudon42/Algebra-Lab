@@ -29,11 +29,16 @@ def tokenize(raw):
         if char not in all_valid:
             raise ValueError('"' + char + '" is not in valid vocabulary.')
 
+        if char == ')':            
+            raise ValueError("extra close parenthesis")
+
         elif char == '(':
             depth = 1
             scan_index = i + 1
             while depth > 0:
-                if raw[scan_index] == ')':
+                if scan_index >= len(raw):
+                    raise ValueError("unbalanced parenthesis")
+                elif raw[scan_index] == ')':
                     depth-=1
                     scan_index+=1
                 elif raw[scan_index] == '(':
@@ -67,7 +72,7 @@ def tokenize(raw):
             i+=1
 
         else:
-            i+=1
+            raise ValueError(char+' has no set behavior')
 
     return clean_tokens
 
