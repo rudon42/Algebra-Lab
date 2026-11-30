@@ -1,3 +1,6 @@
+# For trig functions
+import math
+
 # Tree classes
 
 class Node():
@@ -63,6 +66,54 @@ class Neg(UnaryOp):
         if isinstance(new_child, Num):
             return Num(new_child.value * -1)
         return Neg(new_child)
+
+class Sin(UnaryOp):
+    def __init__(self, child):
+        super().__init__(child)
+
+    def evaluate(self, env):
+        return math.sin(self.child.evaluate(env))
+
+    def to_string(self):
+        return "sin(" + self.child.to_string() + ")"
+
+    def simplify(self, env):
+        new_child = self.child.simplify()
+        if isinstance(new_child, Num):
+            return Num(math.sin(new_child.value))
+        return Sin(new_child)
+    
+class Cos(UnaryOp):
+    def __init__(self, child):
+        super().__init__(child)
+
+    def evaluate(self, env):
+        return math.cos(self.child.evaluate(env))
+
+    def to_string(self):
+        return "cos(" + self.child.to_string() + ")"
+
+    def simplify(self, env):
+        new_child = self.child.simplify()
+        if isinstance(new_child, Num):
+            return Num(math.cos(new_child.value))
+        return Cos(new_child)
+
+class Tan(UnaryOp):
+    def __init__(self, child):
+        super().__init__(child)
+
+    def evaluate(self, env):
+        return math.tan(self.child.evaluate(env))
+
+    def to_string(self):
+        return "tan(" + self.child.to_string() + ")"
+
+    def simplify(self, env):
+        new_child = self.child.simplify()
+        if isinstance(new_child, Num):
+            return Num(math.tan(new_child.value))
+        return Tan(new_child)
 
 # Operations that need 2 inputs
 
