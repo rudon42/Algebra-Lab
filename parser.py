@@ -47,9 +47,14 @@ def tokenize(raw):
         elif char in valid_digits:
             scan_index = i + 1
             number = char
+            decimal_points = 0
             while scan_index < len(raw) and raw[scan_index] in valid_digits:
+                if raw[scan_index] == '.':
+                    decimal_points+=1
                 number = number + raw[scan_index]
                 scan_index+=1
+            if decimal_points > 1:
+                raise ValueError(number + ' is not a valid number')
             clean_tokens.append(ast.literal_eval(number))
             i = scan_index
 
