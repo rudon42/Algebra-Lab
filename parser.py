@@ -30,14 +30,14 @@ def tokenize(raw):
             raise ValueError('"' + char + '" is not in valid vocabulary.')
 
         if char == ')':            
-            raise ValueError("extra close parenthesis")
+            raise ValueError("unmatched close parenthesis")
 
         elif char == '(':
             depth = 1
             scan_index = i + 1
             while depth > 0:
                 if scan_index >= len(raw):
-                    raise ValueError("unbalanced parenthesis")
+                    raise ValueError("unmatched open parenthesis")
                 elif raw[scan_index] == ')':
                     depth-=1
                     scan_index+=1
