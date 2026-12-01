@@ -67,101 +67,48 @@ class Neg(UnaryOp):
             return Num(new_child.value * -1)
         return Neg(new_child)
 
-class Sin(UnaryOp):
+class Trig(UnaryOp):
+    func = None
+    name = '_'
     def __init__(self, child):
         super().__init__(child)
 
     def evaluate(self, env):
-        return math.sin(self.child.evaluate(env))
+        return self.func(self.child.evaluate(env))
 
     def to_string(self):
-        return "sin(" + self.child.to_string() + ")"
+        return self.name + "(" + self.child.to_string() + ")"
 
     def simplify(self, env):
-        new_child = self.child.simplify()
+        new_child = self.child.simplify(env)
         if isinstance(new_child, Num):
-            return Num(math.sin(new_child.value))
-        return Sin(new_child)
-    
-class Cos(UnaryOp):
-    def __init__(self, child):
-        super().__init__(child)
+            return Num(self.func(new_child.value))
+        return type(self)(new_child)
 
-    def evaluate(self, env):
-        return math.cos(self.child.evaluate(env))
+class Sin(Trig):
+    func = math.sin
+    name = 'sin'
 
-    def to_string(self):
-        return "cos(" + self.child.to_string() + ")"
+class Cos(Trig):
+    func = math.cos
+    name = 'cos'
 
-    def simplify(self, env):
-        new_child = self.child.simplify()
-        if isinstance(new_child, Num):
-            return Num(math.cos(new_child.value))
-        return Cos(new_child)
+class Tan(Trig):
+    func = math.tan
+    name = 'tan'
 
-class Tan(UnaryOp):
-    def __init__(self, child):
-        super().__init__(child)
+class ArcSin(Trig):
+    func = math.asin
+    name = 'arcsin'
 
-    def evaluate(self, env):
-        return math.tan(self.child.evaluate(env))
+class ArcCos(Trig):
+    func = math.acos
+    name = 'arccos'
 
-    def to_string(self):
-        return "tan(" + self.child.to_string() + ")"
+class ArcTan(Trig):
+    func = math.atan
+    name = 'arctan'
 
-    def simplify(self, env):
-        new_child = self.child.simplify()
-        if isinstance(new_child, Num):
-            return Num(math.tan(new_child.value))
-        return Tan(new_child)
-    
-class Arcsin(UnaryOp):
-    def __init__(self, child):
-        super().__init__(child)
-
-    def evaluate(self, env):
-        return math.asin(self.child.evaluate(env))
-
-    def to_string(self):
-        return "arcsin(" + self.child.to_string() + ")"
-
-    def simplify(self, env):
-        new_child = self.child.simplify()
-        if isinstance(new_child, Num):
-            return Num(math.asin(new_child.value))
-        return Arcsin(new_child)
-    
-class Arccos(UnaryOp):
-    def __init__(self, child):
-        super().__init__(child)
-
-    def evaluate(self, env):
-        return math.acos(self.child.evaluate(env))
-
-    def to_string(self):
-        return "arccos(" + self.child.to_string() + ")"
-
-    def simplify(self, env):
-        new_child = self.child.simplify()
-        if isinstance(new_child, Num):
-            return Num(math.acos(new_child.value))
-        return Arccos(new_child)
-
-class Arctan(UnaryOp):
-    def __init__(self, child):
-        super().__init__(child)
-
-    def evaluate(self, env):
-        return math.atan(self.child.evaluate(env))
-
-    def to_string(self):
-        return "arctan(" + self.child.to_string() + ")"
-
-    def simplify(self, env):
-        new_child = self.child.simplify()
-        if isinstance(new_child, Num):
-            return Num(math.atan(new_child.value))
-        return Arctan(new_child)
 
 # Operations that need 2 inputs
 
@@ -255,3 +202,5 @@ class Equ(BinaryOp):
         new_left = self.left.simplify(env)
         new_right = self.right.simplify(env)
         return Equ(new_left, new_right)
+
+print(Sin(Var("x")).simplify({}))
