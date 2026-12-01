@@ -62,7 +62,7 @@ class Neg(UnaryOp):
         return "-(" + self.child.to_string() + ")"
 
     def simplify(self, env):
-        new_child = self.child.simplify()
+        new_child = self.child.simplify(env)
         if isinstance(new_child, Num):
             return Num(new_child.value * -1)
         return Neg(new_child)
