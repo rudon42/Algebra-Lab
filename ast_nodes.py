@@ -202,5 +202,3 @@ class Equ(BinaryOp):
         new_left = self.left.simplify(env)
         new_right = self.right.simplify(env)
         return Equ(new_left, new_right)
-
-print(Sin(Var("x")).simplify({}))
