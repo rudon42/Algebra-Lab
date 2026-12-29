@@ -10,14 +10,17 @@ all_valid = valid_digits + valid_variables + valid_operators + valid_other
 
 # string to list (not tree)
 def tokenize(raw: str):
-    raw = raw.replace(" ", "").lower()
     clean_tokens = []
     i = 0
     while i < len(raw):
         char = raw[i]
 
+        # skip spaces
+        if char == ' ':
+            i+=1
+
         # filters all invalid characters
-        if char not in all_valid:
+        elif char not in all_valid:
             raise ValueError('"' + char + '" is not in valid vocabulary.')
 
         # parenthesis
